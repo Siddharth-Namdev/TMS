@@ -51,11 +51,11 @@ class TransactionServiceTest {
     void transferMovesMoneyBetweenAccountsWhenPinIsValid() {
         User senderUser = user(10L, "Asha", "Rao");
         User receiverUser = user(20L, "David", "Kim");
-        Account sender = account(1L, "111111111111", senderUser, new BigDecimal("1000.00"));
-        Account receiver = account(2L, "222222222222", receiverUser, new BigDecimal("500.00"));
+        Account sender = account(1L, "1111111111", senderUser, new BigDecimal("1000.00"));
+        Account receiver = account(2L, "2222222222", receiverUser, new BigDecimal("500.00"));
 
         when(accountRepository.findByIdAndUserId(1L, 10L)).thenReturn(Optional.of(sender));
-        when(accountRepository.findByAccountNumber("222222222222")).thenReturn(Optional.of(receiver));
+        when(accountRepository.findByAccountNumber("2222222222")).thenReturn(Optional.of(receiver));
         when(passwordEncoder.matches("1234", "pin-hash")).thenReturn(true);
         when(transactionLogService.newReference()).thenReturn("TXN-UNIT-TEST");
         when(transactionRepository.save(any(Transaction.class))).thenAnswer(invocation -> {
@@ -66,7 +66,7 @@ class TransactionServiceTest {
 
         TransferRequest request = TransferRequest.builder()
                 .sourceAccountId(1L)
-                .targetAccountNumber("222222222222")
+                .targetAccountNumber("2222222222")
                 .amount(new BigDecimal("100.00"))
                 .transactionPin("1234")
                 .build();

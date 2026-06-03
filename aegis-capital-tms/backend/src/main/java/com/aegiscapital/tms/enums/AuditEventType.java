@@ -6,6 +6,7 @@ public enum AuditEventType {
     USER_LOGOUT,
     ACCOUNT_CREATION,
     FAILED_PIN_ATTEMPT,
+    BALANCE_VIEW,
     DEPOSIT,
     WITHDRAWAL,
     TRANSFER,

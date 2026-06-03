@@ -41,8 +41,8 @@ class TransactionRollbackIntegrationTest {
                 .mobileNumber("9999999999")
                 .build());
 
-        Account sender = accountRepository.saveAndFlush(account("333333333333", user, new BigDecimal("1000.00")));
-        Account receiver = accountRepository.saveAndFlush(account("444444444444", user, new BigDecimal("300.00")));
+        Account sender = accountRepository.saveAndFlush(account("3333333333", user, new BigDecimal("1000.00")));
+        Account receiver = accountRepository.saveAndFlush(account("4444444444", user, new BigDecimal("300.00")));
 
         assertThrows(IllegalStateException.class,
                 () -> rollbackProbeService.debitCreditThenThrow(sender.getId(), receiver.getId(), new BigDecimal("250.00")));

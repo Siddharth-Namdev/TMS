@@ -1,5 +1,7 @@
 package com.aegiscapital.tms.controller;
 
+import com.aegiscapital.tms.dto.account.AccountBalanceRequest;
+import com.aegiscapital.tms.dto.account.AccountBalanceResponse;
 import com.aegiscapital.tms.dto.account.AccountCreateRequest;
 import com.aegiscapital.tms.dto.account.AccountResponse;
 import com.aegiscapital.tms.dto.common.ApiResponse;
@@ -15,6 +17,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -44,6 +47,18 @@ public class AccountController {
         AccountResponse response = accountService.createAccount(principal.getId(), request, clientIp(httpRequest));
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(ApiResponse.created("Account created", response));
+    }
+
+    @PostMapping("/{accountId}/balance")
+    @Operation(summary = "Verify account PIN before returning one account balance")
+    @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Account balance returned")
+    public ResponseEntity<ApiResponse<AccountBalanceResponse>> balance(@AuthenticationPrincipal UserPrincipal principal,
+                                                                       @PathVariable Long accountId,
+                                                                       @Valid @RequestBody AccountBalanceRequest request,
+                                                                       HttpServletRequest httpRequest) {
+        AccountBalanceResponse response = accountService.getBalance(
+                principal.getId(), accountId, request, clientIp(httpRequest));
+        return ResponseEntity.ok(ApiResponse.ok("Account balance verified", response));
     }
 
     private String clientIp(HttpServletRequest request) {

@@ -18,6 +18,8 @@ import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import jakarta.persistence.Version;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import java.math.BigDecimal;
 import java.time.Instant;
 import lombok.AllArgsConstructor;
@@ -47,7 +49,9 @@ public class Account {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "account_number", nullable = false, unique = true, length = 20)
+    @NotBlank
+    @Pattern(regexp = "^[0-9]{10}$", message = "Account number must be exactly 10 digits")
+    @Column(name = "account_number", nullable = false, unique = true, length = 10)
     private String accountNumber;
 
     @Enumerated(EnumType.STRING)

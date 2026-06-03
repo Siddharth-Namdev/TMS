@@ -14,6 +14,11 @@ body {
   color: #18181b;
 }
 
+html.dark body {
+  background: #020617;
+  color: #f8fafc;
+}
+
 button,
 input,
 select {
@@ -21,5 +26,5 @@ select {
 }
 
 .focus-ring {
-  @apply focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2;
+  @apply focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-slate-900;
 }

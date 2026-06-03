@@ -53,6 +53,10 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ErrorResponse> handleDataIntegrity(DataIntegrityViolationException exception,
                                                              HttpServletRequest request) {
+        String details = exception.getMostSpecificCause().getMessage();
+        if (details != null && details.toLowerCase().contains("account_number")) {
+            return build(HttpStatus.CONFLICT, "Conflict", "Account number already exists", request, null);
+        }
         return build(HttpStatus.CONFLICT, "Data integrity violation",
                 "The submitted data conflicts with an existing record", request, null);
     }

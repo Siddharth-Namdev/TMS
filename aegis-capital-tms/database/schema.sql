@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS users (
 
 CREATE TABLE IF NOT EXISTS accounts (
   id BIGINT NOT NULL AUTO_INCREMENT,
-  account_number VARCHAR(20) NOT NULL,
+  account_number VARCHAR(10) NOT NULL,
   account_type VARCHAR(20) NOT NULL,
   status VARCHAR(20) NOT NULL,
   balance DECIMAL(15,2) NOT NULL,

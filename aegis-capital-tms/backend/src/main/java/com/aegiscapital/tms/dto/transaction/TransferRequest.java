@@ -20,6 +20,7 @@ public class TransferRequest {
     private Long sourceAccountId;
 
     @NotBlank
+    @Pattern(regexp = "^[0-9]{10}$", message = "Target account number must be exactly 10 digits")
     private String targetAccountNumber;
 
     @NotNull
