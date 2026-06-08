@@ -1,4 +1,4 @@
-import { History, LogOut, Moon, ShieldCheck, Sun, WalletCards } from "lucide-react";
+import { CreditCard, History, LayoutDashboard, LogOut, Moon, ShieldCheck, Sun, UserRound } from "lucide-react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useTheme } from "../context/ThemeContext.jsx";
@@ -38,8 +38,34 @@ export default function AppShell({ children }) {
                 }`
               }
             >
-              <WalletCards className="h-4 w-4" />
+              <LayoutDashboard className="h-4 w-4" />
               Dashboard
+            </NavLink>
+            <NavLink
+              to="/accounts"
+              className={({ isActive }) =>
+                `inline-flex items-center gap-2 rounded px-3 py-2 text-sm font-medium focus-ring ${
+                  isActive
+                    ? "bg-emerald-600 text-white"
+                    : "text-zinc-700 hover:bg-zinc-100 dark:text-slate-300 dark:hover:bg-slate-800"
+                }`
+              }
+            >
+              <CreditCard className="h-4 w-4" />
+              Accounts
+            </NavLink>
+            <NavLink
+              to="/profile"
+              className={({ isActive }) =>
+                `inline-flex items-center gap-2 rounded px-3 py-2 text-sm font-medium focus-ring ${
+                  isActive
+                    ? "bg-emerald-600 text-white"
+                    : "text-zinc-700 hover:bg-zinc-100 dark:text-slate-300 dark:hover:bg-slate-800"
+                }`
+              }
+            >
+              <UserRound className="h-4 w-4" />
+              Profile
             </NavLink>
             <NavLink
               to="/history"

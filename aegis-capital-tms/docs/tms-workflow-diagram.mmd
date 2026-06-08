@@ -1,0 +1,80 @@
+flowchart TD
+  U["User"] --> FE["React Frontend (Vite + Tailwind CSS)"]
+
+  FE --> AUTH_CHECK{"Authenticated?"}
+  AUTH_CHECK -->|No| LOGIN["Login / Signup"]
+  AUTH_CHECK -->|Yes| DASH["Dashboard"]
+
+  LOGIN --> AUTH_API["AuthController"]
+  AUTH_API --> AUTH_SERVICE["AuthService / UserService"]
+  AUTH_SERVICE --> USERS_DB[("users table")]
+  AUTH_SERVICE --> JWT["JWT Token"]
+  JWT --> DASH
+
+  DASH --> THEME["ThemeContext"]
+  THEME --> DARK["Toggle Dark Mode"]
+  DARK --> HTML["html.dark + Tailwind dark classes"]
+
+  DASH --> ACCOUNTS_LIST["GET /api/accounts"]
+  ACCOUNTS_LIST --> ACCOUNT_CONTROLLER["AccountController"]
+  ACCOUNT_CONTROLLER --> ACCOUNT_SERVICE["AccountService"]
+  ACCOUNT_SERVICE --> ACCOUNTS_DB[("accounts table")]
+  ACCOUNTS_DB --> ACCOUNT_METADATA["Account metadata only"]
+  ACCOUNT_METADATA --> DASH_CARDS["Dashboard account cards with masked balances"]
+
+  DASH --> ADD_ACCOUNT["Add Account Modal"]
+  ADD_ACCOUNT --> MANUAL_ACC_NO["User enters manual 10-digit account number"]
+  MANUAL_ACC_NO --> CREATE_ACCOUNT["POST /api/accounts"]
+  CREATE_ACCOUNT --> VALIDATE_ACC_NO{"Exactly 10 digits?"}
+  VALIDATE_ACC_NO -->|No| CLEAN_ERROR["Clean validation error"]
+  VALIDATE_ACC_NO -->|Yes| UNIQUE_CHECK{"Unique in database?"}
+  UNIQUE_CHECK -->|No| CONFLICT["Clean conflict error"]
+  UNIQUE_CHECK -->|Yes| HASH_PIN["Hash 4-digit transaction PIN"]
+  HASH_PIN --> SAVE_ACCOUNT["Save account with opening balance"]
+  SAVE_ACCOUNT --> ACCOUNTS_DB
+  SAVE_ACCOUNT --> AUDIT_CREATE[("audit_logs: ACCOUNT_CREATION")]
+
+  DASH_CARDS --> VIEW_BAL["Click to view balance"]
+  VIEW_BAL --> BAL_PIN_MODAL["Balance PIN modal"]
+  BAL_PIN_MODAL --> BALANCE_API["POST /api/accounts/{accountId}/balance"]
+  BALANCE_API --> OWNED_ACC{"Account belongs to logged-in user?"}
+  OWNED_ACC -->|No| NOT_FOUND["Not found error"]
+  OWNED_ACC -->|Yes| BAL_PIN_CHECK{"PIN matches selected account?"}
+  BAL_PIN_CHECK -->|No| PIN_FAIL["Invalid PIN error"]
+  PIN_FAIL --> AUDIT_FAIL[("audit_logs: FAILED_PIN_ATTEMPT")]
+  BAL_PIN_CHECK -->|Yes| RETURN_BAL["Return only selected account balance"]
+  RETURN_BAL --> DASH_REVEAL["Reveal balance for that account card only"]
+  RETURN_BAL --> AUDIT_BAL[("audit_logs: BALANCE_VIEW")]
+
+  DASH --> TXN_ACTION["Deposit / Withdraw / Transfer"]
+  TXN_ACTION --> TXN_FORM["Transaction details form"]
+  TXN_FORM --> PROCEED["Proceed"]
+  PROCEED --> TXN_PIN_MODAL["Transaction PIN modal"]
+  TXN_PIN_MODAL --> TXN_API["POST transaction endpoint"]
+
+  TXN_API --> TXN_CONTROLLER["TransactionController"]
+  TXN_CONTROLLER --> TXN_SERVICE["TransactionService"]
+  TXN_SERVICE --> ACTIVE_CHECK{"Account active?"}
+  ACTIVE_CHECK -->|No| TXN_ERROR["Bad request error"]
+  ACTIVE_CHECK -->|Yes| TXN_PIN_CHECK{"PIN matches source account?"}
+  TXN_PIN_CHECK -->|No| TXN_FAIL["Failed transaction + invalid PIN"]
+  TXN_FAIL --> TXN_LOG_FAIL[("transactions table: failed log")]
+  TXN_FAIL --> AUDIT_TXN_FAIL[("audit_logs: FAILED_PIN_ATTEMPT")]
+
+  TXN_PIN_CHECK -->|Yes| TXN_TYPE{"Transaction type"}
+  TXN_TYPE --> DEPOSIT["Deposit: add amount"]
+  TXN_TYPE --> WITHDRAW["Withdraw: check funds, subtract amount"]
+  TXN_TYPE --> TRANSFER["Transfer: verify recipient, debit source, credit target"]
+
+  DEPOSIT --> SAVE_TXN["Save successful transaction"]
+  WITHDRAW --> SAVE_TXN
+  TRANSFER --> SAVE_TXN
+  SAVE_TXN --> TXNS_DB[("transactions table")]
+  SAVE_TXN --> AUDIT_TXN[("audit_logs")]
+  SAVE_TXN --> REFRESH_DASH["Refresh dashboard; balances masked again"]
+
+  DASH --> HISTORY["History Page"]
+  HISTORY --> HISTORY_API["GET /api/transactions/history"]
+  HISTORY_API --> TXN_SERVICE
+  TXN_SERVICE --> TXNS_DB
+  TXNS_DB --> HISTORY_TABLE["Transaction history table"]

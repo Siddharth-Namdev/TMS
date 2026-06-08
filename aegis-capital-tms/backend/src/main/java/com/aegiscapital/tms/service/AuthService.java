@@ -5,7 +5,6 @@ import com.aegiscapital.tms.dto.auth.LoginRequest;
 import com.aegiscapital.tms.dto.auth.SignupRequest;
 import com.aegiscapital.tms.dto.user.UserProfileResponse;
 import com.aegiscapital.tms.entity.User;
-import com.aegiscapital.tms.enums.AuditEventType;
 import com.aegiscapital.tms.exception.BadRequestException;
 import com.aegiscapital.tms.exception.ConflictException;
 import com.aegiscapital.tms.repository.UserRepository;
@@ -26,7 +25,6 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
-    private final AuditLogService auditLogService;
 
     @Transactional
     public AuthResponse signup(SignupRequest request, String ipAddress) {
@@ -46,7 +44,6 @@ public class AuthService {
                 .mobileNumber(request.getMobileNumber().trim())
                 .build());
 
-        auditLogService.record(user.getId(), AuditEventType.USER_REGISTRATION, "User registered successfully", ipAddress);
         return authResponse(user);
     }
 
@@ -59,14 +56,10 @@ public class AuthService {
         ));
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new BadRequestException("Invalid email or password"));
-        auditLogService.record(user.getId(), AuditEventType.USER_LOGIN, "User logged in successfully", ipAddress);
         return authResponse(user);
     }
 
     public void logout(Long userId, String ipAddress) {
-        if (userId != null) {
-            auditLogService.record(userId, AuditEventType.USER_LOGOUT, "User logged out", ipAddress);
-        }
     }
 
     private AuthResponse authResponse(User user) {

@@ -11,6 +11,9 @@ import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -38,9 +41,13 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank
+    @Size(max = 80)
     @Column(name = "first_name", nullable = false, length = 80)
     private String firstName;
 
+    @NotBlank
+    @Size(max = 80)
     @Column(name = "last_name", nullable = false, length = 80)
     private String lastName;
 
@@ -50,7 +57,9 @@ public class User {
     @Column(name = "password_hash", nullable = false, length = 100)
     private String passwordHash;
 
-    @Column(name = "mobile_number", nullable = false, length = 20)
+    @NotBlank
+    @Pattern(regexp = "^[0-9]{10}$", message = "Mobile number must be exactly 10 digits")
+    @Column(name = "mobile_number", nullable = false, length = 10)
     private String mobileNumber;
 
     @Column(name = "created_at", nullable = false, updatable = false)

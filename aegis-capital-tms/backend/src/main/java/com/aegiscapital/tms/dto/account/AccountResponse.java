@@ -19,7 +19,6 @@ public class AccountResponse {
     private String accountNumber;
     private AccountType accountType;
     private AccountStatus status;
-    private Long version;
     private Instant createdAt;
 
     public static AccountResponse from(Account account) {
@@ -28,7 +27,6 @@ public class AccountResponse {
                 .accountNumber(account.getAccountNumber())
                 .accountType(account.getAccountType())
                 .status(account.getStatus())
-                .version(account.getVersion())
                 .createdAt(account.getCreatedAt())
                 .build();
     }

@@ -47,8 +47,8 @@ public class AuthController {
     }
 
     @PostMapping("/logout")
-    @Operation(summary = "Record logout event for the authenticated user")
-    @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Logout recorded")
+    @Operation(summary = "Logout the authenticated user")
+    @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Logout successful")
     public ResponseEntity<ApiResponse<Void>> logout(@AuthenticationPrincipal UserPrincipal principal,
                                                     HttpServletRequest httpRequest) {
         authService.logout(principal == null ? null : principal.getId(), clientIp(httpRequest));

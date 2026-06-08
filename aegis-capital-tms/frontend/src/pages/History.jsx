@@ -1,4 +1,4 @@
-import { Loader2, RefreshCw } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { apiRequest } from "../api/client.js";
 import AppShell from "../components/AppShell.jsx";
@@ -10,7 +10,6 @@ export default function History() {
   const { token } = useAuth();
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState(null);
 
   const loadHistory = useCallback(async () => {
@@ -22,7 +21,6 @@ export default function History() {
       setError({ message: err.message, validationErrors: err.validationErrors });
     } finally {
       setLoading(false);
-      setRefreshing(false);
     }
   }, [token]);
 
@@ -30,27 +28,14 @@ export default function History() {
     loadHistory();
   }, [loadHistory]);
 
-  function refresh() {
-    setRefreshing(true);
-    loadHistory();
-  }
-
   return (
     <AppShell>
       <section className="rounded-lg border border-zinc-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
-        <div className="flex flex-col gap-3 border-b border-zinc-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between dark:border-slate-700">
+        <div className="border-b border-zinc-200 px-5 py-4 dark:border-slate-700">
           <div>
             <h1 className="text-xl font-semibold text-zinc-950 dark:text-white">Transaction History</h1>
             <p className="text-sm text-zinc-500 dark:text-slate-400">Successful and failed transactions involving your accounts.</p>
           </div>
-          <button
-            type="button"
-            onClick={refresh}
-            className="inline-flex items-center gap-2 rounded border border-zinc-300 bg-white px-4 py-2 text-sm font-semibold text-zinc-800 hover:bg-zinc-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800 focus-ring"
-          >
-            <RefreshCw className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`} />
-            Refresh
-          </button>
         </div>
 
         <div className="p-5">

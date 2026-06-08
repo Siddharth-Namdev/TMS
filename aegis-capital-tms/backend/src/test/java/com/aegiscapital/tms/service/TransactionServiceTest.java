@@ -39,9 +39,6 @@ class TransactionServiceTest {
     private TransactionLogService transactionLogService;
 
     @Mock
-    private AuditLogService auditLogService;
-
-    @Mock
     private PasswordEncoder passwordEncoder;
 
     @InjectMocks

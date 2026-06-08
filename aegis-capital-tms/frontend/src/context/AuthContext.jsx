@@ -82,6 +82,20 @@ export function AuthProvider({ children }) {
     [applySession]
   );
 
+  const updateProfile = useCallback(
+    async (payload) => {
+      const response = await apiRequest("/users/profile", {
+        method: "PUT",
+        token,
+        body: payload
+      });
+      localStorage.setItem(USER_KEY, JSON.stringify(response.data));
+      setUser(response.data);
+      return response.data;
+    },
+    [token]
+  );
+
   const logout = useCallback(async () => {
     try {
       if (token) {
@@ -100,9 +114,10 @@ export function AuthProvider({ children }) {
       isAuthenticated: Boolean(token),
       login,
       signup,
+      updateProfile,
       logout
     }),
-    [loading, login, logout, signup, token, user]
+    [loading, login, logout, signup, token, updateProfile, user]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

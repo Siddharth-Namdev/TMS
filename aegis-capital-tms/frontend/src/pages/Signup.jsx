@@ -39,8 +39,8 @@ export default function Signup() {
       setError({ message: "Passwords do not match." });
       return;
     }
-    if (!/^\d{10,15}$/.test(form.mobileNumber)) {
-      setError({ message: "Mobile number must contain 10 to 15 digits." });
+    if (!/^\d{10}$/.test(form.mobileNumber)) {
+      setError({ message: "Mobile number must be exactly 10 digits." });
       return;
     }
 
@@ -108,7 +108,8 @@ export default function Signup() {
               <input
                 inputMode="numeric"
                 value={form.mobileNumber}
-                onChange={(event) => update("mobileNumber", event.target.value.replace(/\D/g, "").slice(0, 15))}
+                maxLength={10}
+                onChange={(event) => update("mobileNumber", event.target.value.replace(/\D/g, "").slice(0, 10))}
                 className="mt-1 w-full rounded border border-zinc-300 px-3 py-2 focus-ring"
                 required
               />

@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS users (
   last_name VARCHAR(80) NOT NULL,
   email VARCHAR(160) NOT NULL,
   password_hash VARCHAR(100) NOT NULL,
-  mobile_number VARCHAR(20) NOT NULL,
+  mobile_number VARCHAR(10) NOT NULL,
   created_at DATETIME(6) NOT NULL,
   updated_at DATETIME(6) NOT NULL,
   PRIMARY KEY (id),
@@ -54,18 +54,4 @@ CREATE TABLE IF NOT EXISTS transactions (
   INDEX idx_transactions_sender (sender_account_id),
   INDEX idx_transactions_receiver (receiver_account_id),
   INDEX idx_transactions_created_at (created_at)
-) ENGINE=InnoDB;
-
-CREATE TABLE IF NOT EXISTS audit_logs (
-  id BIGINT NOT NULL AUTO_INCREMENT,
-  event_type VARCHAR(40) NOT NULL,
-  message VARCHAR(700) NOT NULL,
-  user_id BIGINT NULL,
-  ip_address VARCHAR(64) NULL,
-  created_at DATETIME(6) NOT NULL,
-  PRIMARY KEY (id),
-  CONSTRAINT fk_audit_logs_user FOREIGN KEY (user_id) REFERENCES users (id),
-  INDEX idx_audit_logs_user_id (user_id),
-  INDEX idx_audit_logs_event_type (event_type),
-  INDEX idx_audit_logs_created_at (created_at)
 ) ENGINE=InnoDB;

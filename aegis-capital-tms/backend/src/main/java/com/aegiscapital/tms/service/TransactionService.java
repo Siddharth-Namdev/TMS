@@ -9,7 +9,6 @@ import com.aegiscapital.tms.entity.Account;
 import com.aegiscapital.tms.entity.Transaction;
 import com.aegiscapital.tms.entity.User;
 import com.aegiscapital.tms.enums.AccountStatus;
-import com.aegiscapital.tms.enums.AuditEventType;
 import com.aegiscapital.tms.enums.TransactionStatus;
 import com.aegiscapital.tms.enums.TransactionType;
 import com.aegiscapital.tms.exception.BadRequestException;
@@ -31,7 +30,6 @@ public class TransactionService {
     private final AccountRepository accountRepository;
     private final TransactionRepository transactionRepository;
     private final TransactionLogService transactionLogService;
-    private final AuditLogService auditLogService;
     private final PasswordEncoder passwordEncoder;
 
     @Transactional(rollbackFor = Exception.class)
@@ -44,8 +42,6 @@ public class TransactionService {
         if (!passwordEncoder.matches(request.getTransactionPin(), account.getTransactionPinHash())) {
             transactionLogService.recordFailed(TransactionType.DEPOSIT, amount, null, account.getId(),
                     null, receiverName, "Invalid transaction PIN");
-            auditLogService.recordRequiresNew(userId, AuditEventType.FAILED_PIN_ATTEMPT,
-                    "Failed deposit PIN attempt for account " + mask(account.getAccountNumber()), ipAddress);
             throw new BadRequestException("Invalid transaction PIN");
         }
 
@@ -62,8 +58,6 @@ public class TransactionService {
                 .description("Deposit completed")
                 .build());
 
-        auditLogService.record(userId, AuditEventType.DEPOSIT,
-                "Deposit completed for account " + mask(account.getAccountNumber()), ipAddress);
         return TransactionResponse.from(transaction);
     }
 
@@ -77,8 +71,6 @@ public class TransactionService {
         if (!passwordEncoder.matches(request.getTransactionPin(), account.getTransactionPinHash())) {
             transactionLogService.recordFailed(TransactionType.WITHDRAWAL, amount, account.getId(), null,
                     senderName, null, "Invalid transaction PIN");
-            auditLogService.recordRequiresNew(userId, AuditEventType.FAILED_PIN_ATTEMPT,
-                    "Failed withdrawal PIN attempt for account " + mask(account.getAccountNumber()), ipAddress);
             throw new BadRequestException("Invalid transaction PIN");
         }
 
@@ -101,8 +93,6 @@ public class TransactionService {
                 .description("Withdrawal completed")
                 .build());
 
-        auditLogService.record(userId, AuditEventType.WITHDRAWAL,
-                "Withdrawal completed for account " + mask(account.getAccountNumber()), ipAddress);
         return TransactionResponse.from(transaction);
     }
 
@@ -125,8 +115,6 @@ public class TransactionService {
         if (!passwordEncoder.matches(request.getTransactionPin(), sender.getTransactionPinHash())) {
             transactionLogService.recordFailed(TransactionType.TRANSFER, amount, sender.getId(), receiver.getId(),
                     senderName, receiverName, "Invalid transaction PIN");
-            auditLogService.recordRequiresNew(userId, AuditEventType.FAILED_PIN_ATTEMPT,
-                    "Failed transfer PIN attempt from account " + mask(sender.getAccountNumber()), ipAddress);
             throw new BadRequestException("Invalid transaction PIN");
         }
 
@@ -154,9 +142,6 @@ public class TransactionService {
                 .description("Transfer completed")
                 .build());
 
-        auditLogService.record(userId, AuditEventType.TRANSFER,
-                "Transfer completed from " + mask(sender.getAccountNumber()) + " to " + mask(receiver.getAccountNumber()),
-                ipAddress);
         return TransactionResponse.from(transaction);
     }
 
@@ -165,8 +150,6 @@ public class TransactionService {
         Account account = accountRepository.findByAccountNumber(accountNumber.trim())
                 .orElseThrow(() -> new ResourceNotFoundException("Target account not found"));
         ensureActive(account);
-        auditLogService.recordRequiresNew(userId, AuditEventType.RECIPIENT_LOOKUP,
-                "Recipient lookup for account " + mask(account.getAccountNumber()), ipAddress);
         return RecipientLookupResponse.builder()
                 .accountHolderName(fullName(account.getUser()))
                 .maskedAccountNumber(mask(account.getAccountNumber()))

@@ -36,6 +36,6 @@ public class SignupRequest {
     private String confirmPassword;
 
     @NotBlank
-    @Pattern(regexp = "^[0-9]{10,15}$", message = "Mobile number must contain 10 to 15 digits")
+    @Pattern(regexp = "^[0-9]{10}$", message = "Mobile number must be exactly 10 digits")
     private String mobileNumber;
 }

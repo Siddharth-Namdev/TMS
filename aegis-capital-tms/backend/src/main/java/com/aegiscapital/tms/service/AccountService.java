@@ -7,7 +7,6 @@ import com.aegiscapital.tms.dto.account.AccountResponse;
 import com.aegiscapital.tms.entity.Account;
 import com.aegiscapital.tms.entity.User;
 import com.aegiscapital.tms.enums.AccountStatus;
-import com.aegiscapital.tms.enums.AuditEventType;
 import com.aegiscapital.tms.exception.BadRequestException;
 import com.aegiscapital.tms.exception.ConflictException;
 import com.aegiscapital.tms.exception.ResourceNotFoundException;
@@ -30,7 +29,6 @@ public class AccountService {
     private final AccountRepository accountRepository;
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
-    private final AuditLogService auditLogService;
 
     @Transactional
     public AccountResponse createAccount(Long userId, AccountCreateRequest request, String ipAddress) {
@@ -46,7 +44,7 @@ public class AccountService {
 
         Account account;
         try {
-            account = accountRepository.save(Account.builder()
+            account = accountRepository.saveAndFlush(Account.builder()
                     .accountNumber(accountNumber)
                     .accountType(request.getAccountType())
                     .status(AccountStatus.ACTIVE)
@@ -59,8 +57,6 @@ public class AccountService {
             throw new ConflictException("Account number already exists");
         }
 
-        auditLogService.record(userId, AuditEventType.ACCOUNT_CREATION,
-                "Account " + mask(account.getAccountNumber()) + " created with opening balance", ipAddress);
         return AccountResponse.from(account);
     }
 
@@ -85,13 +81,9 @@ public class AccountService {
         }
 
         if (!passwordEncoder.matches(request.getTransactionPin(), account.getTransactionPinHash())) {
-            auditLogService.recordRequiresNew(userId, AuditEventType.FAILED_PIN_ATTEMPT,
-                    "Failed balance PIN attempt for account " + mask(account.getAccountNumber()), ipAddress);
             throw new BadRequestException("Invalid transaction PIN");
         }
 
-        auditLogService.recordRequiresNew(userId, AuditEventType.BALANCE_VIEW,
-                "Balance viewed for account " + mask(account.getAccountNumber()), ipAddress);
         return AccountBalanceResponse.from(account);
     }
 
@@ -109,10 +101,4 @@ public class AccountService {
         }
     }
 
-    private String mask(String accountNumber) {
-        if (accountNumber == null || accountNumber.length() <= 4) {
-            return "****";
-        }
-        return "*".repeat(accountNumber.length() - 4) + accountNumber.substring(accountNumber.length() - 4);
-    }
 }

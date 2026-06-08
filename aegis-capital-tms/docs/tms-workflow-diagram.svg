@@ -1,0 +1,278 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1920" viewBox="0 0 1600 1920" role="img" aria-labelledby="title desc">
+  <title id="title">Aegis Capital TMS Full Workflow Diagram</title>
+  <desc id="desc">End-to-end workflow for authentication, dashboard, manual account creation, PIN protected balance checks, financial transactions, history, and audit logging.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { fill: #0f172a; font: 700 34px Arial, sans-serif; }
+      .subtitle { fill: #475569; font: 400 16px Arial, sans-serif; }
+      .lane-title { fill: #0f172a; font: 700 18px Arial, sans-serif; }
+      .box-title { fill: #0f172a; font: 700 15px Arial, sans-serif; }
+      .box-text { fill: #334155; font: 400 13px Arial, sans-serif; }
+      .small { fill: #64748b; font: 400 12px Arial, sans-serif; }
+      .arrow { stroke: #334155; stroke-width: 2.2; fill: none; marker-end: url(#arrowhead); }
+      .arrow-soft { stroke: #64748b; stroke-width: 1.8; fill: none; marker-end: url(#arrowhead-soft); }
+      .frontend { fill: #ecfeff; stroke: #06b6d4; }
+      .backend { fill: #f0fdf4; stroke: #22c55e; }
+      .service { fill: #fefce8; stroke: #eab308; }
+      .db { fill: #f5f3ff; stroke: #8b5cf6; }
+      .decision { fill: #fff7ed; stroke: #f97316; }
+      .error { fill: #fef2f2; stroke: #ef4444; }
+      .audit { fill: #fdf2f8; stroke: #db2777; }
+      .card { stroke-width: 2; rx: 10; ry: 10; }
+      .lane { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 16; ry: 16; }
+    </style>
+    <marker id="arrowhead" markerWidth="12" markerHeight="8" refX="10" refY="4" orient="auto">
+      <path d="M0,0 L12,4 L0,8 Z" fill="#334155"/>
+    </marker>
+    <marker id="arrowhead-soft" markerWidth="12" markerHeight="8" refX="10" refY="4" orient="auto">
+      <path d="M0,0 L12,4 L0,8 Z" fill="#64748b"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <rect class="bg" width="1600" height="1920"/>
+  <text class="title" x="80" y="70">Aegis Capital TMS - Full Project Workflow</text>
+  <text class="subtitle" x="80" y="101">Authentication, dashboard, manual account creation, isolated balance visibility, transaction PIN flow, history, and audit logging.</text>
+
+  <rect class="lane" x="60" y="135" width="1480" height="315" filter="url(#shadow)"/>
+  <text class="lane-title" x="90" y="172">1. Entry, Authentication, and Theme</text>
+
+  <rect class="card frontend" x="90" y="210" width="175" height="80"/>
+  <text class="box-title" x="125" y="243">User</text>
+  <text class="box-text" x="118" y="266">Browser session</text>
+
+  <rect class="card frontend" x="330" y="210" width="220" height="80"/>
+  <text class="box-title" x="372" y="240">React Frontend</text>
+  <text class="box-text" x="365" y="263">Vite + Tailwind CSS</text>
+
+  <polygon class="decision" points="645,200 780,250 645,300 510,250"/>
+  <text class="box-title" x="598" y="245">Authenticated?</text>
+  <text class="small" x="623" y="266">JWT token</text>
+
+  <rect class="card frontend" x="850" y="185" width="220" height="80"/>
+  <text class="box-title" x="895" y="216">Login / Signup</text>
+  <text class="box-text" x="884" y="239">Collect credentials</text>
+
+  <rect class="card backend" x="1160" y="185" width="230" height="80"/>
+  <text class="box-title" x="1200" y="216">AuthController</text>
+  <text class="box-text" x="1190" y="239">Login, signup, logout</text>
+
+  <rect class="card service" x="1160" y="310" width="230" height="80"/>
+  <text class="box-title" x="1190" y="341">AuthService</text>
+  <text class="box-text" x="1190" y="364">Issues JWT + user data</text>
+
+  <rect class="card frontend" x="850" y="310" width="220" height="80"/>
+  <text class="box-title" x="895" y="341">Dashboard</text>
+  <text class="box-text" x="884" y="364">Protected route</text>
+
+  <rect class="card frontend" x="330" y="330" width="220" height="80"/>
+  <text class="box-title" x="370" y="361">ThemeContext</text>
+  <text class="box-text" x="365" y="384">Toggle Dark Mode</text>
+
+  <path class="arrow" d="M265 250 H330"/>
+  <path class="arrow" d="M550 250 H510"/>
+  <path class="arrow" d="M780 250 H850"/>
+  <text class="small" x="810" y="235">No</text>
+  <path class="arrow" d="M1070 225 H1160"/>
+  <path class="arrow" d="M1275 265 V310"/>
+  <path class="arrow" d="M1160 350 H1070"/>
+  <path class="arrow" d="M645 300 C645 356 745 350 850 350"/>
+  <text class="small" x="705" y="336">Yes</text>
+  <path class="arrow-soft" d="M850 368 H550"/>
+  <path class="arrow-soft" d="M440 330 V290"/>
+
+  <rect class="lane" x="60" y="485" width="1480" height="405" filter="url(#shadow)"/>
+  <text class="lane-title" x="90" y="522">2. Dashboard Account Loading and Isolated Balance Visibility</text>
+
+  <rect class="card frontend" x="90" y="560" width="230" height="90"/>
+  <text class="box-title" x="125" y="592">Dashboard</text>
+  <text class="box-text" x="120" y="616">Loads account metadata</text>
+  <text class="box-text" x="120" y="637">No combined balance</text>
+
+  <rect class="card backend" x="390" y="560" width="250" height="90"/>
+  <text class="box-title" x="440" y="592">GET /api/accounts</text>
+  <text class="box-text" x="425" y="616">AccountController</text>
+  <text class="box-text" x="425" y="637">Metadata only response</text>
+
+  <rect class="card service" x="710" y="560" width="250" height="90"/>
+  <text class="box-title" x="765" y="592">AccountService</text>
+  <text class="box-text" x="750" y="616">Find accounts by user</text>
+  <text class="box-text" x="750" y="637">Balance excluded</text>
+
+  <rect class="card db" x="1030" y="560" width="230" height="90"/>
+  <text class="box-title" x="1090" y="592">accounts</text>
+  <text class="box-text" x="1070" y="616">Account rows</text>
+  <text class="box-text" x="1070" y="637">Unique account_number</text>
+
+  <rect class="card frontend" x="90" y="725" width="250" height="90"/>
+  <text class="box-title" x="130" y="757">Account Cards</text>
+  <text class="box-text" x="120" y="781">Balance hidden by default</text>
+  <text class="box-text" x="120" y="802">Click to view balance</text>
+
+  <rect class="card frontend" x="405" y="725" width="230" height="90"/>
+  <text class="box-title" x="450" y="757">PIN Modal</text>
+  <text class="box-text" x="435" y="781">4-digit transaction PIN</text>
+  <text class="box-text" x="435" y="802">Selected account only</text>
+
+  <rect class="card backend" x="700" y="725" width="275" height="90"/>
+  <text class="box-title" x="732" y="757">POST /api/accounts/{id}/balance</text>
+  <text class="box-text" x="745" y="781">Verify ownership</text>
+  <text class="box-text" x="745" y="802">Validate PIN hash</text>
+
+  <polygon class="decision" points="1110,710 1235,770 1110,830 985,770"/>
+  <text class="box-title" x="1059" y="767">PIN valid?</text>
+  <text class="small" x="1073" y="789">selected account</text>
+
+  <rect class="card frontend" x="1305" y="715" width="190" height="90"/>
+  <text class="box-title" x="1342" y="747">Reveal Balance</text>
+  <text class="box-text" x="1335" y="771">Only this account card</text>
+  <text class="box-text" x="1335" y="792">Others stay masked</text>
+
+  <rect class="card error" x="1005" y="590" width="225" height="70"/>
+  <text class="box-title" x="1057" y="618">Invalid PIN</text>
+  <text class="box-text" x="1033" y="642">Clean error response</text>
+
+  <rect class="card audit" x="1285" y="585" width="205" height="80"/>
+  <text class="box-title" x="1332" y="616">audit_logs</text>
+  <text class="box-text" x="1318" y="640">BALANCE_VIEW or</text>
+  <text class="box-text" x="1318" y="661">FAILED_PIN_ATTEMPT</text>
+
+  <path class="arrow" d="M320 605 H390"/>
+  <path class="arrow" d="M640 605 H710"/>
+  <path class="arrow" d="M960 605 H1030"/>
+  <path class="arrow-soft" d="M1030 650 C820 700 585 700 340 770"/>
+  <path class="arrow" d="M340 770 H405"/>
+  <path class="arrow" d="M635 770 H700"/>
+  <path class="arrow" d="M975 770 H985"/>
+  <path class="arrow" d="M1235 770 H1305"/>
+  <text class="small" x="1247" y="752">Yes</text>
+  <path class="arrow-soft" d="M1110 710 C1110 670 1117 660 1117 660"/>
+  <text class="small" x="1126" y="690">No</text>
+  <path class="arrow-soft" d="M1230 625 H1285"/>
+  <path class="arrow-soft" d="M1495 760 C1530 740 1530 640 1490 625"/>
+
+  <rect class="lane" x="60" y="925" width="1480" height="360" filter="url(#shadow)"/>
+  <text class="lane-title" x="90" y="962">3. Manual Account Creation</text>
+
+  <rect class="card frontend" x="90" y="1000" width="230" height="90"/>
+  <text class="box-title" x="125" y="1032">Add Account Modal</text>
+  <text class="box-text" x="120" y="1056">Manual account number</text>
+  <text class="box-text" x="120" y="1077">PIN + confirmation</text>
+
+  <rect class="card backend" x="395" y="1000" width="230" height="90"/>
+  <text class="box-title" x="445" y="1032">POST /api/accounts</text>
+  <text class="box-text" x="430" y="1056">AccountCreateRequest</text>
+  <text class="box-text" x="430" y="1077">Bean validation</text>
+
+  <polygon class="decision" points="805,985 940,1045 805,1105 670,1045"/>
+  <text class="box-title" x="751" y="1041">10 digits?</text>
+  <text class="small" x="748" y="1064">^[0-9]{10}$</text>
+
+  <polygon class="decision" points="1115,985 1250,1045 1115,1105 980,1045"/>
+  <text class="box-title" x="1056" y="1041">Unique?</text>
+  <text class="small" x="1047" y="1064">existsByAccountNumber</text>
+
+  <rect class="card service" x="1320" y="1000" width="180" height="90"/>
+  <text class="box-title" x="1355" y="1032">Save Account</text>
+  <text class="box-text" x="1345" y="1056">Hash PIN</text>
+  <text class="box-text" x="1345" y="1077">Opening balance</text>
+
+  <rect class="card error" x="670" y="1165" width="230" height="70"/>
+  <text class="box-title" x="715" y="1194">Validation Error</text>
+  <text class="box-text" x="704" y="1218">Clean 400 response</text>
+
+  <rect class="card error" x="985" y="1165" width="230" height="70"/>
+  <text class="box-title" x="1028" y="1194">Conflict Error</text>
+  <text class="box-text" x="1013" y="1218">Clean 409 response</text>
+
+  <rect class="card db" x="1295" y="1160" width="205" height="80"/>
+  <text class="box-title" x="1350" y="1191">accounts</text>
+  <text class="box-text" x="1320" y="1215">account_number UNIQUE</text>
+
+  <path class="arrow" d="M320 1045 H395"/>
+  <path class="arrow" d="M625 1045 H670"/>
+  <path class="arrow" d="M940 1045 H980"/>
+  <path class="arrow" d="M1250 1045 H1320"/>
+  <text class="small" x="950" y="1027">Yes</text>
+  <text class="small" x="1260" y="1027">Yes</text>
+  <path class="arrow-soft" d="M805 1105 V1165"/>
+  <text class="small" x="818" y="1138">No</text>
+  <path class="arrow-soft" d="M1115 1105 V1165"/>
+  <text class="small" x="1128" y="1138">No</text>
+  <path class="arrow" d="M1410 1090 V1160"/>
+
+  <rect class="lane" x="60" y="1320" width="1480" height="415" filter="url(#shadow)"/>
+  <text class="lane-title" x="90" y="1357">4. Financial Transactions and History</text>
+
+  <rect class="card frontend" x="90" y="1400" width="230" height="90"/>
+  <text class="box-title" x="118" y="1432">Deposit / Withdraw / Transfer</text>
+  <text class="box-text" x="120" y="1456">Select account</text>
+  <text class="box-text" x="120" y="1477">Amount and recipient</text>
+
+  <rect class="card frontend" x="390" y="1400" width="200" height="90"/>
+  <text class="box-title" x="452" y="1432">Proceed</text>
+  <text class="box-text" x="426" y="1456">Opens PIN modal</text>
+  <text class="box-text" x="426" y="1477">No API call yet</text>
+
+  <rect class="card frontend" x="660" y="1400" width="220" height="90"/>
+  <text class="box-title" x="708" y="1432">Transaction PIN</text>
+  <text class="box-text" x="702" y="1456">Confirm 4-digit PIN</text>
+  <text class="box-text" x="702" y="1477">Then submit API</text>
+
+  <rect class="card backend" x="950" y="1400" width="250" height="90"/>
+  <text class="box-title" x="997" y="1432">TransactionController</text>
+  <text class="box-text" x="982" y="1456">deposit / withdraw</text>
+  <text class="box-text" x="982" y="1477">transfer endpoints</text>
+
+  <rect class="card service" x="1270" y="1400" width="230" height="90"/>
+  <text class="box-title" x="1320" y="1432">TransactionService</text>
+  <text class="box-text" x="1305" y="1456">Validate PIN + funds</text>
+  <text class="box-text" x="1305" y="1477">Atomic balance updates</text>
+
+  <polygon class="decision" points="770,1540 900,1600 770,1660 640,1600"/>
+  <text class="box-title" x="724" y="1595">PIN valid?</text>
+  <text class="small" x="720" y="1618">source account</text>
+
+  <rect class="card error" x="380" y="1565" width="210" height="75"/>
+  <text class="box-title" x="420" y="1595">Failed Attempt</text>
+  <text class="box-text" x="410" y="1619">Invalid PIN response</text>
+
+  <rect class="card service" x="970" y="1560" width="250" height="85"/>
+  <text class="box-title" x="1030" y="1592">Apply Operation</text>
+  <text class="box-text" x="1008" y="1616">Deposit, withdraw, transfer</text>
+  <text class="box-text" x="1008" y="1637">Refresh dashboard after success</text>
+
+  <rect class="card db" x="1290" y="1555" width="205" height="90"/>
+  <text class="box-title" x="1345" y="1587">transactions</text>
+  <text class="box-text" x="1320" y="1611">Success and failed logs</text>
+  <text class="box-text" x="1320" y="1632">History source</text>
+
+  <rect class="card audit" x="90" y="1655" width="240" height="70"/>
+  <text class="box-title" x="162" y="1684">audit_logs</text>
+  <text class="box-text" x="118" y="1708">DEPOSIT, WITHDRAWAL, TRANSFER</text>
+
+  <rect class="card frontend" x="970" y="1670" width="250" height="80"/>
+  <text class="box-title" x="1042" y="1701">History Page</text>
+  <text class="box-text" x="1015" y="1725">GET /api/transactions/history</text>
+
+  <path class="arrow" d="M320 1445 H390"/>
+  <path class="arrow" d="M590 1445 H660"/>
+  <path class="arrow" d="M880 1445 H950"/>
+  <path class="arrow" d="M1200 1445 H1270"/>
+  <path class="arrow" d="M770 1490 V1540"/>
+  <path class="arrow-soft" d="M640 1600 H590"/>
+  <text class="small" x="604" y="1585">No</text>
+  <path class="arrow-soft" d="M485 1640 C420 1690 365 1690 330 1690"/>
+  <path class="arrow" d="M900 1600 H970"/>
+  <text class="small" x="914" y="1585">Yes</text>
+  <path class="arrow" d="M1220 1602 H1290"/>
+  <path class="arrow-soft" d="M1095 1645 V1670"/>
+
+  <rect x="60" y="1780" width="1480" height="85" rx="14" ry="14" fill="#0f172a"/>
+  <text x="90" y="1816" fill="#ffffff" font-family="Arial, sans-serif" font-size="18" font-weight="700">Security notes</text>
+  <text x="90" y="1844" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="14">Balances are not returned by the account list API. A balance appears only after a selected-account PIN check succeeds.</text>
+  <text x="90" y="1868" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="14">Transaction forms collect details first; the backend transaction API is called only after the PIN overlay confirmation.</text>
+</svg>
